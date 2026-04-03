@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<button onclick="saveToFirebase()">Get Early Access</button>
+
+<script>
+function saveToFirebase() {
+    const name = document.querySelector('input[placeholder="Your Name"]').value;
+    const phone = document.querySelector('input[placeholder="Phone Number"]').value;
+    
+    // YOUR ACTUAL FIREBASE LINK
+    const firebaseUrl = "https://fuel-share-e21c1-default-rtdb.firebaseio.com/waitlist.json";
+
+    if(name && phone) {
+        fetch(firebaseUrl, {
+            method: 'POST',
+            body: JSON.stringify({ 
+                userName: name, 
+                userPhone: phone, 
+                time: new Date().toLocaleString() 
+            })
+        })
+        .then(response => {
+            alert("Success! You are on the FuelShare list.");
+        })
+        .catch(error => {
+            alert("Error: " + error);
+        });
+    } else {
+        alert("Please fill in both fields!");
+    }
+}
+</script>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuelShare | Bike Pooling</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; text-align: center; color: #333; }
+        header { background: #007bff; color: white; padding: 50px 20px; }
+        h1 { margin: 0; font-size: 2.5rem; }
+        .tagline { font-size: 1.2rem; opacity: 0.9; }
+        
+        section { padding: 40px 20px; }
+        .card { background: #f8f9fa; border-radius: 15px; padding: 20px; margin: 10px 0; border: 1px solid #ddd; }
+        
+        .fuel-math { background: #e9ecef; padding: 20px; border-radius: 10px; font-weight: bold; }
+        
+        input { width: 80%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #28a745; color: white; border: none; padding: 15px 30px; font-size: 1rem; border-radius: 5px; cursor: pointer; }
+        
+        footer { background: #333; color: white; padding: 20px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FuelShare</h1>
+        <p class="tagline">Stop paying for Taxis. Start sharing the Petrol.</p>
+    </header>
+
+    <section>
+        <h2>Why FuelShare?</h2>
+        <div class="card">
+            <h3>⛽ No Fares, Only Fuel</h3>
+            <p>We aren't a taxi. You just split the actual petrol cost with the rider. 50/50 split.</p>
+        </div>
+        <div class="card">
+            <h3>📍 On-Your-Way</h3>
+            <p>Our AI finds riders already going your way. No long waits, no detours.</p>
+        </div>
+    </section>
+
+    <section class="fuel-math">
+        <p>Example: 10km Ride</p>
+        <p style="color: #28a745; font-size: 1.5rem;">You pay only ₹12.50*</p>
+        <small>*Based on 40km/l mileage and ₹100/L petrol</small>
+    </section>
+
+    <section id="signup">
+        <h2>Join the Waitlist</h2>
+        <p>Be the first to know when we launch in your city.</p>
+        <input type="text" placeholder="Your Name">
+        <input type="tel" placeholder="Phone Number">
+        <br>
+        <button onclick="alert('Thanks for joining!')">Get Early Access</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FuelShare Technologies | No Helmet, No Ride.</p>
+    </footer>
+
+</body>
+</html>
